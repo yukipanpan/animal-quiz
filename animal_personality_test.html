@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测测你是哪种动物 - DataHaven</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: #F5F1E8;
+            color: #3D2817;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #FAF8F3;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #3D2817;
+        }
+
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+            background-color: #3D2817;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .logo-icon::before {
+            content: '🦌';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 18px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #3D2817;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #6B5B4A;
+            margin-bottom: 40px;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding: 25px;
+            background-color: #FFFFFF;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #3D2817;
+            font-weight: bold;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            background-color: #F5F1E8;
+            border: 2px solid #E8E0D5;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            color: #3D2817;
+        }
+
+        .option:hover {
+            background-color: #E8E0D5;
+            border-color: #D4C4B0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .option.selected {
+            background-color: #C9A082;
+            border-color: #B89070;
+            color: #FFFFFF;
+            font-weight: bold;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background-color: #B89070;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 4px 12px rgba(184, 144, 112, 0.3);
+        }
+
+        .submit-btn:hover {
+            background-color: #A67F5F;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(184, 144, 112, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(184, 144, 112, 0.3);
+        }
+
+        .submit-btn:disabled {
+            background-color: #D4C4B0;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background-color: #FFFFFF;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .result.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #3D2817;
+        }
+
+        .result-description {
+            font-size: 18px;
+            color: #6B5B4A;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .restart-btn {
+            padding: 15px 40px;
+            background-color: #B89070;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 4px 12px rgba(184, 144, 112, 0.3);
+        }
+
+        .restart-btn:hover {
+            background-color: #A67F5F;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(184, 144, 112, 0.4);
+        }
+
+        .restart-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(184, 144, 112, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <div class="logo-icon"></div>
+            <span>DataHaven</span>
+        </div>
+
+        <h1>测测你是哪种动物</h1>
+        <p class="subtitle">通过5个问题，发现你内心的动物性格</p>
+
+        <div id="quiz-container">
+            <div class="question" id="question1">
+                <div class="question-title">1. 周末你更喜欢如何度过？</div>
+                <div class="options">
+                    <div class="option" data-animal="moose">在家安静地看书或休息</div>
+                    <div class="option" data-animal="fox">和朋友一起探索新地方</div>
+                    <div class="option" data-animal="bird">独自去户外散步或运动</div>
+                    <div class="option" data-animal="owl">学习新技能或深入研究感兴趣的话题</div>
+                    <div class="option" data-animal="dog">和家人或宠物一起玩耍</div>
+                </div>
+            </div>
+
+            <div class="question" id="question2">
+                <div class="question-title">2. 面对问题时，你的第一反应是？</div>
+                <div class="options">
+                    <div class="option" data-animal="moose">冷静思考，不慌不忙</div>
+                    <div class="option" data-animal="fox">快速分析，寻找创新解决方案</div>
+                    <div class="option" data-animal="bird">相信直觉，跟随内心</div>
+                    <div class="option" data-animal="owl">深入研究，收集所有相关信息</div>
+                    <div class="option" data-animal="dog">寻求他人帮助，团队合作</div>
+                </div>
+            </div>
+
+            <div class="question" id="question3">
+                <div class="question-title">3. 在社交场合中，你通常是？</div>
+                <div class="options">
+                    <div class="option" data-animal="moose">安静观察，偶尔参与</div>
+                    <div class="option" data-animal="fox">活跃交谈，善于社交</div>
+                    <div class="option" data-animal="bird">保持距离，享受独处</div>
+                    <div class="option" data-animal="owl">深入讨论感兴趣的话题</div>
+                    <div class="option" data-animal="dog">热情友好，照顾每个人的感受</div>
+                </div>
+            </div>
+
+            <div class="question" id="question4">
+                <div class="question-title">4. 你最喜欢的工作环境是？</div>
+                <div class="options">
+                    <div class="option" data-animal="moose">安静、稳定的环境</div>
+                    <div class="option" data-animal="fox">充满变化和挑战的环境</div>
+                    <div class="option" data-animal="bird">自由、开放的环境</div>
+                    <div class="option" data-animal="owl">专注、学术性的环境</div>
+                    <div class="option" data-animal="dog">团队协作、友好的环境</div>
+                </div>
+            </div>
+
+            <div class="question" id="question5">
+                <div class="question-title">5. 你的人生哲学更接近？</div>
+                <div class="options">
+                    <div class="option" data-animal="moose">慢生活，享受当下</div>
+                    <div class="option" data-animal="fox">追求卓越，不断突破</div>
+                    <div class="option" data-animal="bird">自由自在，不受束缚</div>
+                    <div class="option" data-animal="owl">知识就是力量</div>
+                    <div class="option" data-animal="dog">忠诚和友谊最重要</div>
+                </div>
+            </div>
+
+            <button class="submit-btn" id="submit-btn" disabled>查看结果</button>
+        </div>
+
+        <div class="result" id="result">
+            <div class="result-icon" id="result-icon"></div>
+            <div class="result-title" id="result-title"></div>
+            <div class="result-description" id="result-description"></div>
+            <button class="restart-btn" onclick="restartQuiz()">重新测试</button>
+        </div>
+    </div>
+
+    <script>
+        const animalData = {
+            moose: {
+                name: '驼鹿',
+                icon: '🦌',
+                description: '你像一只温和的驼鹿，性格沉稳、耐心，喜欢安静的环境。你享受慢节奏的生活，善于观察和思考。在压力面前，你总能保持冷静，是朋友眼中可靠的存在。你重视内心的平静，喜欢在自然中寻找灵感。'
+            },
+            fox: {
+                name: '狐狸',
+                icon: '🦊',
+                description: '你像一只聪明的狐狸，机智灵活，善于适应变化。你充满好奇心，喜欢探索新事物，总能找到创新的解决方案。你社交能力强，善于与人沟通，是团队中的智囊。你追求卓越，不断挑战自己，在变化中成长。'
+            },
+            bird: {
+                name: '蓝鸟',
+                icon: '🐦',
+                description: '你像一只自由的蓝鸟，热爱自由，向往广阔的天空。你独立自主，喜欢按照自己的节奏生活。你内心敏感，对美有独特的感知，享受独处的时光。你追求精神上的自由，不愿被束缚，是理想主义者。'
+            },
+            owl: {
+                name: '猫头鹰',
+                icon: '🦉',
+                description: '你像一只智慧的猫头鹰，聪明睿智，热爱学习和思考。你善于分析问题，喜欢深入研究，对知识充满渴望。你通常在夜晚思维最活跃，是典型的夜猫子。你独立自主，有自己的见解，是朋友眼中的智者。'
+            },
+            dog: {
+                name: '狗',
+                icon: '🐕',
+                description: '你像一只忠诚的狗，友好热情，充满爱心。你重视友谊和家庭，愿意为他人付出。你乐观开朗，总能给身边的人带来正能量。你忠诚可靠，是朋友和家人的坚强后盾。你享受陪伴，在团队中发挥重要作用。'
+            }
+        };
+
+        let scores = {
+            moose: 0,
+            fox: 0,
+            bird: 0,
+            owl: 0,
+            dog: 0
+        };
+
+        let selectedCount = 0;
+        const totalQuestions = 5;
+
+        // 初始化选项点击事件
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const question = this.closest('.question');
+                const questionId = question.id;
+                
+                // 移除同问题中其他选项的选中状态
+                question.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // 添加选中状态
+                this.classList.add('selected');
+                
+                // 更新选中计数
+                if (!question.dataset.answered) {
+                    selectedCount++;
+                    question.dataset.answered = 'true';
+                }
+                
+                // 更新按钮状态
+                const submitBtn = document.getElementById('submit-btn');
+                if (selectedCount === totalQuestions) {
+                    submitBtn.disabled = false;
+                }
+            });
+        });
+
+        // 提交按钮事件
+        document.getElementById('submit-btn').addEventListener('click', function() {
+            calculateResult();
+        });
+
+        function calculateResult() {
+            // 重置分数
+            scores = {
+                moose: 0,
+                fox: 0,
+                bird: 0,
+                owl: 0,
+                dog: 0
+            };
+
+            // 计算每个选项的分数
+            document.querySelectorAll('.option.selected').forEach(option => {
+                const animal = option.dataset.animal;
+                scores[animal]++;
+            });
+
+            // 找出得分最高的动物
+            let maxScore = 0;
+            let resultAnimal = 'moose';
+            
+            for (const [animal, score] of Object.entries(scores)) {
+                if (score > maxScore) {
+                    maxScore = score;
+                    resultAnimal = animal;
+                }
+            }
+
+            // 显示结果
+            showResult(resultAnimal);
+        }
+
+        function showResult(animal) {
+            const data = animalData[animal];
+            const quizContainer = document.getElementById('quiz-container');
+            const resultDiv = document.getElementById('result');
+
+            document.getElementById('result-icon').textContent = data.icon;
+            document.getElementById('result-title').textContent = `你是${data.name}！`;
+            document.getElementById('result-description').textContent = data.description;
+
+            quizContainer.style.display = 'none';
+            resultDiv.classList.add('show');
+            
+            // 滚动到结果区域
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function restartQuiz() {
+            // 重置所有状态
+            scores = {
+                moose: 0,
+                fox: 0,
+                bird: 0,
+                owl: 0,
+                dog: 0
+            };
+            selectedCount = 0;
+
+            // 清除所有选中状态
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+            });
+
+            // 清除已回答标记
+            document.querySelectorAll('.question').forEach(question => {
+                question.removeAttribute('data-answered');
+            });
+
+            // 重置按钮
+            document.getElementById('submit-btn').disabled = true;
+
+            // 显示测试，隐藏结果
+            document.getElementById('quiz-container').style.display = 'block';
+            document.getElementById('result').classList.remove('show');
+
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
